@@ -39,51 +39,12 @@ body {
 .appHeader {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: clamp(8px, 1.5vw, 20px);
     direction: rtl;
     flex: 0 0 auto;
 }
-
-.appBrand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.appBrand > img {
-    width: clamp(34px, 4vw, 48px);
-    height: clamp(34px, 4vw, 48px);
-    padding: 8px;
-    box-sizing: border-box;
-    border-radius: 14px;
-    background: var(--soft-accent);
-}
-
-.appBrand h1,
-.appBrand p {
-    margin: 0;
-}
-
-.appBrand h1 {
-    font-size: clamp(1rem, 1.8vw, 1.35rem);
-    line-height: 1.3;
-}
-
-.appBrand p {
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 0.82rem;
-}
-
-.panelHeading {
-    margin: 0;
-    color: var(--ink);
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
-    font-weight: 700;
-}
-
 
 .mobile-active {
 display: flex !important;
@@ -91,54 +52,22 @@ flex-direction: column;
 }
 
 .pageColoumn.mobile-active {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 20vw;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
-    gap: clamp(10px, 1.2vw, 18px);
-    overflow: hidden;
-    min-height: 0;
-}
-
-.pageControls {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: clamp(4px, 1vh, 12px);
+    display: block !important;
     width: 100%;
-    min-width: 0;
-    height: fit-content;
-    align-self: start;
-    padding: clamp(10px, 1.4vw, 20px);
-    box-sizing: border-box;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: var(--surface-shadow);
-}
-
-.pageControls .panelHeading {
-    padding-bottom: clamp(8px, 1vw, 14px);
-    border-bottom: 1px solid var(--line);
-}
-
-.readerHint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.6;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .playControl1 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    box-sizing: border-box;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--page-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
 
 .playControl1 button {
@@ -146,7 +75,7 @@ flex-direction: column;
     place-items: center;
     min-width: 0;
     margin: 0;
-    padding: clamp(4px, 0.6vw, 9px);
+    padding: 8px;
     border-radius: 9px;
     background: none;
     border: none;
@@ -227,9 +156,9 @@ flex-direction: column;
     direction: ltr; /* Set text direction to right-to-left */
     text-align: right; /* Align text to the right */
     justify-content: flex-start; /* Align items starting from the right */
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-height: 0;
-    height: auto;
+    height: 0;
     width: 100%;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -310,15 +239,20 @@ p, .verse {
 /* Verse selection controls */
 .verseControl1 {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(48px, 0.7fr) auto minmax(100px, 1.8fr);
     align-items: center;
-    width: 100%;
+    flex: 1 1 280px;
+    width: auto;
+    max-width: 480px;
     min-width: 0;
     box-sizing: border-box;
-    padding: clamp(2px, 0.5vw, 8px);
+    gap: 4px;
+    padding: 4px;
     background: rgba(255,255,255,0.9);
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: none;
+    direction: ltr;
 }
 
 .verseControl1 button {
@@ -329,7 +263,7 @@ p, .verse {
     width: auto;
     min-width: 0;
     margin: 0;
-    padding: clamp(2px, 0.5vw, 8px);
+    padding: 6px;
     text-align: center;
 }
 
@@ -337,13 +271,12 @@ p, .verse {
     width: 100%;
     min-width: 0;
     margin: 0;
-    padding: clamp(2px, 0.4vw, 6px);
+    padding: 6px;
     font-size: clamp(0.65rem, 1vw, 1rem);
 }
 
 .verseControl1 #chapterSelect {
-    grid-column: 1 / -1;
-    margin-top: clamp(3px, 0.5vw, 8px);
+    grid-column: auto;
 }
 
 
@@ -1061,68 +994,103 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
+.verseControl1 {
+    grid-template-columns: auto minmax(48px, 0.7fr) auto minmax(100px, 1.8fr);
+}
+
+.appFooter {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    align-items: center;
+    min-height: 56px;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 5px 18px rgba(27, 55, 55, 0.06);
+}
+
+.appFooter .playControl1 {
+    gap: clamp(8px, 1vw, 14px);
+}
+
+.appFooter .playControl1 button {
+    width: clamp(40px, 4vw, 52px);
+    height: clamp(40px, 4vw, 52px);
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--page-background);
+}
+
+.appFooter .playControl1 button:hover {
+    border-color: var(--line);
+    background: var(--soft-accent);
+}
+
+.appFooter .playControl1 button img {
+    width: clamp(18px, 1.8vw, 24px);
+    height: clamp(18px, 1.8vw, 24px);
+}
+
+.appFooter .playControl2 {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    width: min(360px, calc(100vw - 24px));
+    padding: 16px;
+    gap: 10px;
+    transform: translateX(-50%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--surface-shadow);
+}
+
 @media (max-width: 560px) {
     .overall {
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .appHeader {
+        padding: 8px;
         gap: 8px;
     }
 
-    .appBrand {
-        gap: 7px;
-    }
-
-    .appBrand > img {
-        width: 30px;
-        height: 30px;
-        padding: 5px;
-    }
-
-    .appBrand h1 {
-        font-size: 0.9rem;
-    }
-
-    .appBrand p {
-        display: none;
+    .appHeader {
+        gap: 6px;
     }
 
     .mobileColumnSelector {
-        gap: 2px;
-        padding: 3px;
+        gap: 0;
+        padding: 2px;
     }
 
     .mobileColumnSelector button {
         min-height: 36px;
-        gap: 4px;
+        gap: 0;
         padding: 6px;
-        font-size: 0.72rem;
     }
 
-    .mobileColumnSelector button img {
-        width: 15px;
-        height: 15px;
-    }
-
-    .pageColoumn.mobile-active {
-        grid-template-columns: minmax(0, 1fr) 20vw;
-        gap: 6px;
-    }
-
-    .pageControls {
-        padding: 6px;
-        gap: 8px;
-        border-radius: 12px;
-    }
-
-    .readerHint {
+    .mobileColumnSelector button span {
         display: none;
     }
 
-    .pageControls .panelHeading {
-        font-size: 0.75rem;
+    .mobileColumnSelector button img {
+        width: 17px;
+        height: 17px;
+    }
+
+    .verseControl1 {
+        flex: 1 1 190px;
+        max-width: none;
+        grid-template-columns: auto minmax(42px, 0.7fr) auto minmax(84px, 1.8fr);
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .verseControl1 button,
+    .verseControl1 select {
+        padding: 4px 2px;
     }
 
     .verseColoumn.mobile-active,

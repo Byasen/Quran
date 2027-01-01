@@ -15,13 +15,6 @@
 <div class="overall">
 
     <header class="appHeader">
-        <div class="appBrand">
-            <img src="assets/book-quran.svg" alt="">
-            <div>
-                <h1>مذكرة القرآن الكريم</h1>
-                <p>قراءة، تفسير، وبحث</p>
-            </div>
-        </div>
         <nav class="mobileColumnSelector" id="mobileColumnSelectorID" aria-label="التنقل الرئيسي">
             <button type="button" data-column="pageColoumn" aria-label="المصحف" aria-pressed="false" onclick="showMobileColumn('pageColoumn')">
                 <img src="assets/book-open.svg" alt="">
@@ -40,66 +33,21 @@
                 <span>ملاحظات</span>
             </button>
         </nav>
+        <div class="verseControl1">
+            <button type="button" aria-label="الآية السابقة" onclick="incrementVerse()">&#60;</button>
+            <select id="verseSelect" class="verseSelectClass" aria-label="رقم الآية" onchange="onVerseChange()"></select>
+            <button type="button" aria-label="الآية التالية" onclick="decrementVerse()">&#62;</button>
+            <select id="chapterSelect" class="chapterSelectClass" aria-label="السورة" onchange="onChapterChange()"></select>
+        </div>
     </header>
 
     <div class="mainContainer">
 
         <div class="pageColoumn">
             <div id="pageResultsId" class="pageResults"></div>
-
-            <div class="pageControls">
-                <h2 class="panelHeading">المصحف</h2>
-                <div class="playControl1">
-                    <button id="playOneAudioBtn" title="PlayOne" aria-label="تشغيل الآية">
-                        <img src="assets/step-forward.svg" alt="">
-                    </button>
-                    <button id="playAudioBtn" title="AutoPlay" aria-label="تشغيل متتابع">
-                        <img src="assets/play.svg" alt="">
-                    </button>
-                    <button id="stopAudioBtn" title="Stop" aria-label="إيقاف التلاوة">
-                        <img src="assets/stop.svg" alt="">
-                    </button>
-                    <button id="settingsBtn" title="Settings" aria-label="إعدادات التلاوة">
-                        <img src="assets/gear.svg" alt="">
-                    </button>
-                </div>
-
-                <!-- PlayControl2 overlay (hidden until settings clicked) -->
-                <div class="playControl2" id="playControl2">
-                    <div>
-                        <select id="reciter">
-                            <option value="abdullah_basfar">عبدالله بصفر</option>
-                            <option value="alaafasy">العفاسي</option>
-                            <option value="alhosary">الحصري</option>
-                            <option value="aly_gaber">علي جابر</option>
-                            <option value="khalifah_alteneagy">خليفة الطنيجي</option>
-                        </select>
-                        <label for="reciter">القارئ</label>
-                    </div>
-                    <div>
-                        <select id="silenceSelect" class="dropMenu"></select>
-                        <label for="silenceSelect">الصمت</label>
-                    </div>
-                    <div>
-                        <select id="repeatSelect"></select>
-                        <label for="repeatSelect">تكرار</label>
-                    </div>
-                </div>
-
-                <!-- Verse controls -->
-                <div class="verseControl1">
-                    <button onclick="incrementVerse()">&#60;</button>
-                    <select id="verseSelect" class="verseSelectClass" onchange="onVerseChange()"></select>
-                    <button onclick="decrementVerse()">&#62;</button>
-                    <select id="chapterSelect" class="chapterSelectClass" onchange="onChapterChange()"></select>
-                </div>
-                <p class="readerHint">مرّر للتنقل بين صفحات المصحف</p>
-            </div>
-
         </div> <!-- end pageColoumn -->
 
         <div id="verseColoumnId" class="verseColoumn">
-            <h2 class="panelHeading">تفسير الآية</h2>
             <div class="verseResults1" hidden>
                 <p id="verseDisplay"></p>
             </div>
@@ -126,7 +74,6 @@
 
 
         <div id="searchResults" class="searchColoumn">
-            <h2 class="panelHeading">البحث في القرآن</h2>
             <div class="searchControl">
                 <button type="button" aria-label="بحث جديد" onclick="searchInCSVClearCurrent()">
                     <img src="assets/magnifying-glass.svg" alt="">
@@ -139,7 +86,6 @@
         </div>
 
         <div id="topicResults" class="topicColoumn">
-            <h2 class="panelHeading">المواضيع والآيات</h2>
             <div class="topicControl1">
                 <button type="button" aria-label="إضافة الآية الحالية" onclick="addCurrentVerse()">
                     <img src="assets/plus.svg" alt="">
@@ -162,21 +108,52 @@
                 <div id="stackedVerses"></div>
             </div>
 
-            </div>
         </div> <!-- end topicColoumn -->
 
     </div> <!-- end mainContainer -->
+
+    <footer class="appFooter" aria-label="أدوات التلاوة">
+        <div class="playControl1">
+            <button type="button" id="playOneAudioBtn" title="PlayOne" aria-label="تشغيل الآية">
+                <img src="assets/step-forward.svg" alt="">
+            </button>
+            <button type="button" id="playAudioBtn" title="AutoPlay" aria-label="تشغيل متتابع">
+                <img src="assets/play.svg" alt="">
+            </button>
+            <button type="button" id="stopAudioBtn" title="Stop" aria-label="إيقاف التلاوة">
+                <img src="assets/stop.svg" alt="">
+            </button>
+            <button type="button" id="settingsBtn" title="Settings" aria-label="إعدادات التلاوة">
+                <img src="assets/gear.svg" alt="">
+            </button>
+        </div>
+        <div class="playControl2" id="playControl2">
+            <div>
+                <select id="reciter">
+                    <option value="abdullah_basfar">عبدالله بصفر</option>
+                    <option value="alaafasy">العفاسي</option>
+                    <option value="alhosary">الحصري</option>
+                    <option value="aly_gaber">علي جابر</option>
+                    <option value="khalifah_alteneagy">خليفة الطنيجي</option>
+                </select>
+                <label for="reciter">القارئ</label>
+            </div>
+            <div>
+                <select id="silenceSelect" class="dropMenu"></select>
+                <label for="silenceSelect">الصمت</label>
+            </div>
+            <div>
+                <select id="repeatSelect"></select>
+                <label for="repeatSelect">تكرار</label>
+            </div>
+        </div>
+    </footer>
 
 </div> <!-- end overall -->
 
     <div id="sidebarId" class="sidebar">
         <div><button class="close-btn" onclick="toggleSidebar()">&times;</button></div>
     </div>   
-</div>
-
-
-
-</div>
 <script src="js/audioManager.js"></script>
 <script src="js/helpersManager.js"></script>
 <script src="js/dataManager.js"></script>
