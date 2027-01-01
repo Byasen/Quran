@@ -1,55 +1,188 @@
 
 :root {
-    --page-background: #FFFFFF;
+    --page-background: #f3f6f7;
+    --surface: #ffffff;
+    --ink: #1d3133;
+    --muted: #667879;
+    --accent: #28645d;
+    --line: #dce5e4;
+    --soft-accent: #e8f1ef;
+    --surface-shadow: 0 12px 32px rgba(27, 55, 55, 0.08);
 }
 
 html,
 body {
+    height: 100%;
     min-height: 100%;
+    margin: 0;
     overscroll-behavior-y: none;  /* Prevent pull-to-refresh */
     background-color: var(--page-background);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
 .overall {
     display: flex;
     flex-direction: column; /* Stack children vertically */
-    align-items: center;    /* Center children horizontally */
-    justify-content: center; /* Center children vertically */
-    margin-top: 2vh;
-    height: 94vh;
+    align-items: stretch;
+    gap: clamp(14px, 2vw, 28px);
+    width: 100%;
+    max-width: 1680px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    padding: clamp(12px, 2vw, 28px);
+    box-sizing: border-box;
 }
 
+.appHeader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: clamp(8px, 1.5vw, 20px);
+    direction: rtl;
+    flex: 0 0 auto;
+}
+
+.toolbarScaleControl {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    direction: ltr;
+    margin-right: auto;
+}
+
+.toolbarScaleControl button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--page-background);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.toolbarScaleControl button:hover {
+    background: var(--soft-accent);
+}
+
+.toolbarScaleControl output {
+    min-width: 4ch;
+    color: var(--muted);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
 
 .mobile-active {
 display: flex !important;
 flex-direction: column;
 }
 
-/* PlayControl1: slim, fixed right, vertically centered */
-.mobileColumnSelector {
-    position: fixed;
-    top: 50%;
-    left: 0; /* flush against screen edge */
-    transform: translateY(-50%);
-    background: rgba(255,255,255,0.9);
-    border-radius: 8px 0 0 8px;
-    box-shadow: -2px 2px 6px rgba(0,0,0,0.2);
+.pageColoumn.mobile-active {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.playControl1 {
     display: flex;
-    flex-direction: column; /* vertical stack */
-    z-index: 1000;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.playControl1 button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 8px;
+    border-radius: 9px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.playControl1 button:hover {
+    background: var(--soft-accent);
+}
+
+.playControl1 button img {
+    display: block;
+    width: clamp(14px, 2vw, 30px);
+    height: clamp(14px, 2vw, 30px);
+    max-width: 100%;
+}
+
+/* Mobile section navigation */
+.mobileColumnSelector {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 3px 12px rgba(27, 55, 55, 0.06);
 }
 
 .mobileColumnSelector button {
-    background: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    color: var(--muted);
+    background: transparent;
     border: none;
-    text-align: center;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+    margin: 0;
+}
+
+.mobileColumnSelector button:hover {
+    background: var(--page-background);
+    color: var(--ink);
+}
+
+.mobileColumnSelector button.is-active {
+    background: var(--soft-accent);
+    color: var(--accent);
 }
 
 .mobileColumnSelector button img {
-    width: 18px;      /* icon size */
+    width: 18px;
     height: 18px;
-    display: block;   /* remove inline spacing */
+    display: block;
 }
 
 
@@ -58,12 +191,19 @@ flex-direction: column;
 .mainContainer {
     display: flex; /* Ensure it uses flexbox for layout */
     flex-direction: row-reverse; /* Reverse the order for RTL alignment */
-    align-items: flex-end; /* Align items to the bottom */
+    align-items: stretch;
     direction: ltr; /* Set text direction to right-to-left */
     text-align: right; /* Align text to the right */
     justify-content: flex-start; /* Align items starting from the right */
-    height: 90%; /* Set a fixed height */
-    width: 100%; /* Full width */
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
 }
 
 .pageColoumn,
@@ -135,29 +275,33 @@ p, .verse {
 }
 
 
-/* PlayControl1: slim, fixed right, vertically centered */
-.verseControl1 {
-    position: fixed;
-    top: 0;              /* flush to screen top edge */
-    left: 50%;           /* move to horizontal center */
-    transform: translateX(-50%); /* adjust to center */
-    background: rgba(255,255,255,0.9);
-    border-radius: 0 0 8px 8px;  /* rounded bottom corners */
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    display: flex;
-    flex-direction: row; /* or column, depending on layout */
-    z-index: 1000;
+/* Verse selection controls */
+.verseSelectionControl {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(100px, 1.8fr);
     align-items: center;
-    width: fit-content;  /* slim width */
+    flex: 1 1 280px;
+    width: auto;
+    max-width: 380px;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    direction: ltr;
 }
 
-.verseControl1 button {
-    font-size: 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
+.verseSelectionControl select {
     width: 100%;
-    text-align: center;
+    min-width: 0;
+    margin: 0;
+    padding: 6px;
+    font-size: clamp(0.65rem, 1vw, 1rem);
+}
+
+.verseSelectionControl[hidden] {
+    display: none;
 }
 
 
@@ -172,21 +316,27 @@ p, .verse {
 
 .pageResults {
     flex: 1;
-    margin-top: 2%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
     min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: auto;
     display: flex;
     flex-direction: column;
+    align-items: center;
     position: relative; /* For positioning the action buttons */
 }
 
 /* Ensure the image container scales properly and keeps the aspect ratio */
 .pageimg {
     position: relative;
-    flex: 0 0 100%;
-    width: 100%;  /* Full width of the container */
-    height: 100%; /* Allow it to scale based on content */
+    flex: 0 0 auto;
+    width: var(--quran-page-width, 50%);
+    max-width: none;
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 944 / 1552;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -217,9 +367,9 @@ p, .verse {
 
 /* Image will be scaled proportionally, based on the container's width or height */
 .pageimg img {
-    width: 100%;  /* Ensure image stretches to fit the container width */
-    height: 100%; /* Maintain aspect ratio as much as possible */
-    object-fit: contain; /* Ensures the image is contained within the container */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
     z-index: 1;
     position: relative;
@@ -603,59 +753,563 @@ label {
 
 
 
-    /* PlayControl1: slim, fixed right, vertically centered */
-    .playControl1 {
-        position: fixed;
-        top: 50%;
-        right: 0; /* flush against screen edge */
-        transform: translateY(-50%);
-        background: rgba(255,255,255,0.9);
-        border-radius: 8px 0 0 8px;
-        box-shadow: -2px 2px 6px rgba(0,0,0,0.2);
-        display: flex;
-        flex-direction: column; /* vertical stack */
-        z-index: 1000;
-        align-items: center;
-    }
-
-    .playControl1 button {
-        background: none;
-        border: none;
-        cursor: pointer;
-        text-align: center;
-    }
-
-
-    .playControl1 button img {
-    width: 14px;      /* icon size */
-    height: 14px;
-    display: block;   /* remove inline spacing */
-    }
-
-
-    /* PlayControl2: overlay, vertically centered left */
+    /* Audio settings overlay */
     .playControl2 {
-        position: fixed;
-        top: 50%;
+        position: absolute;
+        top: 0;
         left: 0;
-        transform: translateY(-50%);
+        width: 100%;
+        box-sizing: border-box;
         background: rgba(255,255,255,0.95);
-        border-radius: 0 8px 8px 0;
+        border-radius: 8px;
         box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
         display: none; /* hidden by default */
         flex-direction: column;
         z-index: 1001;
-        align-items: flex-start;
-        min-width: 140px;
+        align-items: stretch;
     }
 
     .playControl2.show {
         display: flex; /* show when toggled */
     }
 
+    .playControl2 > div,
     .playControl2 select {
-        font-size: 14px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .playControl2 > div {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .playControl2 label,
+    .playControl2 select {
+        font-size: clamp(0.65rem, 1vw, 0.875rem);
+    }
+
+    .playControl2 select {
+        flex: 1;
+        width: auto;
+        margin: 0;
         border-radius: 6px;
         border: 1px solid #ccc;
-        width: 100%;
     }
+
+    .playControl2 label {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+.verseColoumn.mobile-active,
+.searchColoumn.mobile-active,
+.topicColoumn.mobile-active {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(14px, 2vw, 24px);
+    height: 100%;
+    min-height: 0;
+    padding: clamp(18px, 3vw, 42px);
+    box-sizing: border-box;
+    overflow: auto;
+    background: var(--surface);
+}
+
+.verseControl2,
+.searchControl,
+.topicControl1,
+.topicControl2 {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--page-background);
+    box-shadow: none;
+}
+
+.topicControl2 {
+    align-self: flex-end;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.topicToolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--page-background);
+}
+
+.topicToolbar .topicControl1,
+.topicToolbar .topicControl2 {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.topicToolbar .topicControl1 {
+    flex: 1 1 auto;
+}
+
+.topicToolbar .topicControl2 {
+    flex: 0 0 auto;
+}
+
+.verseControl2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+}
+
+.verseControl2 select {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.verseResults2 {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(18px, 3vw, 36px);
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.verseResults2 p {
+    margin-top: 0;
+    line-height: 1.9;
+}
+
+.searchControl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+.searchControl button,
+.topicControl1 button,
+.topicControl2 button {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--soft-accent);
+    cursor: pointer;
+}
+
+.searchControl button {
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
+}
+
+.searchControl button img,
+.topicControl1 button img,
+.topicControl2 button img {
+    width: 18px;
+    height: 18px;
+}
+
+.searchControl button img {
+    width: 16px;
+    height: 16px;
+}
+
+.verseSearchInputclass {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--surface);
+    font: inherit;
+}
+
+.searchColoumn > label {
+    margin: 0 !important;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.searchResults1,
+.searchResults2 {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.searchResults1 {
+    flex: 0 0 auto;
+    height: auto;
+    max-height: 22%;
+    min-height: 52px;
+    padding: 12px;
+}
+
+.searchResults2 {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(14px, 2vw, 24px);
+}
+
+.searchVerseResult {
+    border-color: var(--line);
+    border-radius: 12px;
+    background: var(--page-background);
+}
+
+.topicControl1,
+.topicControl2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+.topicControl1 select {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.topicResults2 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+}
+
+.topicResults2 label {
+    margin: 4px 0 !important;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.topicSelectClass,
+.topicIntroClass,
+#topicSelect {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.topicSelectClass {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.verse-container {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--page-background);
+}
+
+select,
+input[type="text"],
+textarea {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background-color: var(--surface);
+    font-family: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(40, 100, 93, 0.24);
+    outline-offset: 2px;
+}
+
+.appFooter {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px) minmax(0, 1fr);
+    flex: 0 0 auto;
+    align-items: center;
+    column-gap: clamp(8px, 1vw, 16px);
+    row-gap: 6px;
+    min-height: 56px;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 5px 18px rgba(27, 55, 55, 0.06);
+}
+
+.appFooter .toolbarScaleControl {
+    grid-column: 1;
+    justify-self: start;
+    margin-right: 0;
+}
+
+.appFooter .verseSelectionControl {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 380px;
+    margin: 0;
+}
+
+.appFooter .playControl1 {
+    grid-column: 3;
+    justify-self: end;
+}
+
+.pageZoomControl {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    direction: ltr;
+    margin-right: auto;
+}
+
+.pageZoomControl button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page-background);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+.pageZoomControl button:hover {
+    background: var(--soft-accent);
+}
+
+.pageZoomControl output {
+    min-width: 3.5ch;
+    color: var(--muted);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.appFooter .playControl1 {
+    gap: clamp(8px, 1vw, 14px);
+}
+
+.appFooter .playControl1 button {
+    width: clamp(40px, 4vw, 52px);
+    height: clamp(40px, 4vw, 52px);
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--page-background);
+}
+
+.appFooter .playControl1 button:hover {
+    border-color: var(--line);
+    background: var(--soft-accent);
+}
+
+.appFooter .playControl1 button img {
+    width: clamp(18px, 1.8vw, 24px);
+    height: clamp(18px, 1.8vw, 24px);
+}
+
+.appFooter .playControl2 {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    width: min(360px, calc(100vw - 24px));
+    padding: 16px;
+    gap: 10px;
+    transform: translateX(-50%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--surface-shadow);
+}
+
+@media (max-width: 560px) {
+    .overall {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .appHeader {
+        gap: 6px;
+    }
+
+    .mobileColumnSelector {
+        gap: 0;
+        padding: 2px;
+    }
+
+    .mobileColumnSelector button {
+        min-height: 36px;
+        gap: 0;
+        padding: 6px;
+    }
+
+    .mobileColumnSelector button span {
+        display: none;
+    }
+
+    .mobileColumnSelector button img {
+        width: 17px;
+        height: 17px;
+    }
+
+    .toolbarScaleControl {
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .toolbarScaleControl button {
+        width: 26px;
+        height: 26px;
+    }
+
+    .toolbarScaleControl output {
+        min-width: 3.5ch;
+        font-size: 0.8rem;
+    }
+
+    .verseSelectionControl {
+        flex: 1 1 190px;
+        max-width: none;
+        grid-template-columns: minmax(0, 0.7fr) minmax(84px, 1.8fr);
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .appFooter {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 8px;
+    }
+
+    .appFooter .toolbarScaleControl {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .appFooter .verseSelectionControl {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: min(100%, 380px);
+    }
+
+    .appFooter .playControl1 {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .verseSelectionControl select {
+        padding: 4px 2px;
+    }
+
+    .pageZoomControl {
+        gap: 3px;
+    }
+
+    .pageZoomControl button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pageZoomControl output {
+        min-width: 3ch;
+    }
+
+    .appFooter .playControl1 {
+        gap: 4px;
+    }
+
+    .appFooter .playControl1 button {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+    }
+
+    .verseColoumn.mobile-active,
+    .searchColoumn.mobile-active,
+    .topicColoumn.mobile-active {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .verseControl2 {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .verseControl2 label,
+    .verseControl2 select {
+        font-size: 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

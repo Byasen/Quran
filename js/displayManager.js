@@ -125,6 +125,7 @@ async function fetchVerseWithAnalyses(chapterNumber, verseNumber) {
 
 document.getElementById('analysisSelect').addEventListener('change', displayVerseWithAnalyses);
 
+let pendingVerseCenter = null;
 
 async function displayVerseWithAnalyses() {
     const chapterSelect = document.getElementById('chapterSelect');
@@ -165,6 +166,16 @@ async function displayVerseWithAnalyses() {
 
 
 async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
+    const chapterSelect = document.getElementById('chapterSelect');
+    const verseSelect = document.getElementById('verseSelect');
+    if (chapterSelect.value === String(surahNumber) &&
+        verseSelect.value === String(selectedVerse)) {
+        pendingVerseCenter = {
+            chapter: String(surahNumber),
+            verse: String(selectedVerse)
+        };
+    }
+
     try {
         const response = await fetch(`data/surah/surah_${surahNumber}.json`);
         if (!response.ok) {
@@ -172,8 +183,6 @@ async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
         }
         const surahData = await response.json();
 
-        const chapterSelect = document.getElementById('chapterSelect');
-        const verseSelect = document.getElementById('verseSelect');
         if (chapterSelect.value !== String(surahNumber) ||
             verseSelect.value !== String(selectedVerse)) {
             return;
@@ -198,10 +207,35 @@ async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
         }
 
         highlightSelectedChapterAndVerse();
+        centerVerseInReader(surahNumber, selectedVerse);
     } catch (err) {
         console.error(`Error loading surah ${surahNumber}:`, err);
     }
 
+}
+
+function centerVerseInReader(chapter, verse) {
+    const pagesContainer = document.getElementById('pageResultsId');
+    const selectedBox = pagesContainer?.querySelector(
+        `.overlay-box.highlighted[data-chapter="${chapter}"][data-verse="${verse}"]`
+    );
+    if (!pagesContainer || !selectedBox || pagesContainer.clientHeight === 0) {
+        return false;
+    }
+
+    const containerRect = pagesContainer.getBoundingClientRect();
+    const verseRect = selectedBox.getBoundingClientRect();
+    const centerOffset = verseRect.top - containerRect.top - pagesContainer.clientTop
+        - (pagesContainer.clientHeight - verseRect.height) / 2;
+    if (Math.abs(centerOffset) > 1) {
+        pagesContainer.scrollTo({
+            top: pagesContainer.scrollTop + centerOffset,
+            behavior: 'smooth'
+        });
+    }
+
+    pendingVerseCenter = null;
+    return true;
 }
 
 function initializeQuranPages(pagesContainer) {
@@ -309,11 +343,11 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
 
     const widthScale = containerWidth / imageWidth;
     const heightScale = containerHeight / imageHeight;
-    const scale = Math.min(widthScale, heightScale);
+    const scale = Math.max(widthScale, heightScale);
 
     overlay.style.width = `${imageWidth * scale}px`;
     overlay.style.height = `${imageHeight * scale}px`;
-    overlay.style.transform = '';
+    overlay.style.transform = 'translate(-50%, -50%)';
     overlay.innerHTML = '';
 
     regions.forEach(region => {
@@ -355,8 +389,19 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
 
     window[`lastRenderedRegions_${containerId}`] = regions;
     highlightSelectedChapterAndVerse();
+    if (pendingVerseCenter) {
+        centerVerseInReader(pendingVerseCenter.chapter, pendingVerseCenter.verse);
+    }
 }
 
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.pageimg img').forEach(image => {
+        const regions = window[`lastRenderedRegions_${image.parentElement.id}`];
+        if (regions) {
+            renderBoundingBoxesForPage(regions, image, image.parentElement.id);
+        }
+    });
+});
 
 
 
@@ -382,6 +427,13 @@ function highlightSelectedChapterAndVerse() {
 
 function showMobileColumn(className) {
     const columns = ['pageColoumn', 'verseColoumn', 'searchColoumn', 'topicColoumn'];
+    const zoomTabByColumn = {
+        pageColoumn: 'quran',
+        verseColoumn: 'tafseer',
+        searchColoumn: 'search',
+        topicColoumn: 'notes'
+    };
+    const verseSelectionControl = document.querySelector('.verseSelectionControl');
     columns.forEach(col => {
         const el = document.querySelector(`.${col}`);
         if (el) el.classList.remove('mobile-active');
@@ -389,6 +441,27 @@ function showMobileColumn(className) {
 
     const target = document.querySelector(`.${className}`);
     if (target) target.classList.add('mobile-active');
+    if (className === 'pageColoumn' && pendingVerseCenter) {
+        const verseToCenter = pendingVerseCenter;
+        requestAnimationFrame(() => {
+            if (pendingVerseCenter !== verseToCenter) return;
+            if (!centerVerseInReader(verseToCenter.chapter, verseToCenter.verse)) {
+                displayQuranPagesWithHighlight(verseToCenter.chapter, verseToCenter.verse);
+            }
+        });
+    }
+    if (verseSelectionControl) {
+        verseSelectionControl.hidden = !['pageColoumn', 'verseColoumn'].includes(className);
+    }
+    const zoomTab = zoomTabByColumn[className];
+    if (zoomTab) {
+        setActivePageZoomTab(zoomTab);
+    }
+    document.querySelectorAll('.mobileColumnSelector [data-column]').forEach(button => {
+        const isActive = button.dataset.column === className;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+    });
     saveState();
     
 }
