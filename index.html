@@ -33,6 +33,11 @@
                 <span>ملاحظات</span>
             </button>
         </nav>
+        <div class="toolbarScaleControl" role="group" aria-label="حجم أشرطة التحكم">
+            <button type="button" id="toolbarScaleDownBtn" aria-label="تصغير أشرطة التحكم">-</button>
+            <output id="toolbarScaleValue" aria-live="polite">100%</output>
+            <button type="button" id="toolbarScaleUpBtn" aria-label="تكبير أشرطة التحكم">+</button>
+        </div>
         <div class="verseControl1">
             <button type="button" aria-label="الآية السابقة" onclick="incrementVerse()">&#60;</button>
             <select id="verseSelect" class="verseSelectClass" aria-label="رقم الآية" onchange="onVerseChange()"></select>
@@ -113,6 +118,11 @@
     </div> <!-- end mainContainer -->
 
     <footer class="appFooter" aria-label="أدوات التلاوة">
+        <div class="pageZoomControl" role="group" aria-label="تكبير صفحة المصحف">
+            <button type="button" id="zoomOutBtn" aria-label="تصغير الصفحة">-</button>
+            <output id="pageZoomValue" aria-live="polite">50%</output>
+            <button type="button" id="zoomInBtn" aria-label="تكبير الصفحة">+</button>
+        </div>
         <div class="playControl1">
             <button type="button" id="playOneAudioBtn" title="PlayOne" aria-label="تشغيل الآية">
                 <img src="assets/step-forward.svg" alt="">
@@ -162,6 +172,8 @@
 <script src="js/statusManager.js"></script>
 <script src="js/displayManager.js"></script>
 <script src="js/mainManager.js"></script>
+<script src="js/pageZoomManager.js"></script>
+<script src="js/controlsScaleManager.js"></script>
 
 
 

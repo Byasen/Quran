@@ -46,6 +46,42 @@ body {
     flex: 0 0 auto;
 }
 
+.toolbarScaleControl {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.toolbarScaleControl button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--page-background);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.toolbarScaleControl button:hover {
+    background: var(--soft-accent);
+}
+
+.toolbarScaleControl output {
+    min-width: 4ch;
+    color: var(--muted);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
 .mobile-active {
 display: flex !important;
 flex-direction: column;
@@ -296,9 +332,10 @@ p, .verse {
     height: 100%;
     min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: auto;
     display: flex;
     flex-direction: column;
+    align-items: center;
     position: relative; /* For positioning the action buttons */
 }
 
@@ -306,8 +343,10 @@ p, .verse {
 .pageimg {
     position: relative;
     flex: 0 0 auto;
-    width: 100%;  /* Full width of the container */
+    width: var(--quran-page-zoom, 50%);
+    max-width: none;
     height: auto;
+    margin-inline: auto;
     aspect-ratio: 944 / 1552;
     display: flex;
     align-items: center;
@@ -1001,8 +1040,9 @@ textarea:focus-visible {
 .appFooter {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     flex: 0 0 auto;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     min-height: 56px;
     padding: 6px 12px;
@@ -1011,6 +1051,39 @@ textarea:focus-visible {
     border-radius: 16px;
     background: var(--surface);
     box-shadow: 0 5px 18px rgba(27, 55, 55, 0.06);
+}
+
+.pageZoomControl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    direction: ltr;
+}
+
+.pageZoomControl button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page-background);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+.pageZoomControl button:hover {
+    background: var(--soft-accent);
+}
+
+.pageZoomControl output {
+    min-width: 3.5ch;
+    color: var(--muted);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .appFooter .playControl1 {
@@ -1080,6 +1153,21 @@ textarea:focus-visible {
         height: 17px;
     }
 
+    .toolbarScaleControl {
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .toolbarScaleControl button {
+        width: 26px;
+        height: 26px;
+    }
+
+    .toolbarScaleControl output {
+        min-width: 3.5ch;
+        font-size: 0.8rem;
+    }
+
     .verseControl1 {
         flex: 1 1 190px;
         max-width: none;
@@ -1091,6 +1179,29 @@ textarea:focus-visible {
     .verseControl1 button,
     .verseControl1 select {
         padding: 4px 2px;
+    }
+
+    .pageZoomControl {
+        gap: 3px;
+    }
+
+    .pageZoomControl button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pageZoomControl output {
+        min-width: 3ch;
+    }
+
+    .appFooter .playControl1 {
+        gap: 4px;
+    }
+
+    .appFooter .playControl1 button {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
     }
 
     .verseColoumn.mobile-active,
