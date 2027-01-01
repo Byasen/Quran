@@ -390,6 +390,7 @@ function highlightSelectedChapterAndVerse() {
 
 function showMobileColumn(className) {
     const columns = ['pageColoumn', 'verseColoumn', 'searchColoumn', 'topicColoumn'];
+    const verseSelectionControl = document.querySelector('.verseSelectionControl');
     columns.forEach(col => {
         const el = document.querySelector(`.${col}`);
         if (el) el.classList.remove('mobile-active');
@@ -397,6 +398,9 @@ function showMobileColumn(className) {
 
     const target = document.querySelector(`.${className}`);
     if (target) target.classList.add('mobile-active');
+    if (verseSelectionControl) {
+        verseSelectionControl.hidden = !['pageColoumn', 'verseColoumn'].includes(className);
+    }
     document.querySelectorAll('.mobileColumnSelector [data-column]').forEach(button => {
         const isActive = button.dataset.column === className;
         button.classList.toggle('is-active', isActive);

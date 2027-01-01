@@ -33,16 +33,10 @@
                 <span>ملاحظات</span>
             </button>
         </nav>
-        <div class="toolbarScaleControl" role="group" aria-label="حجم أشرطة التحكم">
-            <button type="button" id="toolbarScaleDownBtn" aria-label="تصغير أشرطة التحكم">-</button>
-            <output id="toolbarScaleValue" aria-live="polite">100%</output>
-            <button type="button" id="toolbarScaleUpBtn" aria-label="تكبير أشرطة التحكم">+</button>
-        </div>
-        <div class="verseControl1">
-            <button type="button" aria-label="الآية السابقة" onclick="incrementVerse()">&#60;</button>
-            <select id="verseSelect" class="verseSelectClass" aria-label="رقم الآية" onchange="onVerseChange()"></select>
-            <button type="button" aria-label="الآية التالية" onclick="decrementVerse()">&#62;</button>
-            <select id="chapterSelect" class="chapterSelectClass" aria-label="السورة" onchange="onChapterChange()"></select>
+        <div class="pageZoomControl" role="group" aria-label="تكبير صفحة المصحف">
+            <button type="button" id="zoomOutBtn" aria-label="تصغير الصفحة">-</button>
+            <output id="pageZoomValue" aria-live="polite">50%</output>
+            <button type="button" id="zoomInBtn" aria-label="تكبير الصفحة">+</button>
         </div>
     </header>
 
@@ -118,10 +112,14 @@
     </div> <!-- end mainContainer -->
 
     <footer class="appFooter" aria-label="أدوات التلاوة">
-        <div class="pageZoomControl" role="group" aria-label="تكبير صفحة المصحف">
-            <button type="button" id="zoomOutBtn" aria-label="تصغير الصفحة">-</button>
-            <output id="pageZoomValue" aria-live="polite">50%</output>
-            <button type="button" id="zoomInBtn" aria-label="تكبير الصفحة">+</button>
+        <div class="toolbarScaleControl" role="group" aria-label="حجم أشرطة التحكم">
+            <button type="button" id="toolbarScaleDownBtn" aria-label="تصغير أشرطة التحكم">-</button>
+            <output id="toolbarScaleValue" aria-live="polite">100%</output>
+            <button type="button" id="toolbarScaleUpBtn" aria-label="تكبير أشرطة التحكم">+</button>
+        </div>
+        <div class="verseSelectionControl" role="group" aria-label="اختيار السورة والآية">
+            <select id="verseSelect" class="verseSelectClass" aria-label="رقم الآية" onchange="onVerseChange()"></select>
+            <select id="chapterSelect" class="chapterSelectClass" aria-label="السورة" onchange="onChapterChange()"></select>
         </div>
         <div class="playControl1">
             <button type="button" id="playOneAudioBtn" title="PlayOne" aria-label="تشغيل الآية">
