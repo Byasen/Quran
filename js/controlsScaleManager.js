@@ -21,8 +21,14 @@ function setControlsScale(scale) {
 }
 
 function getSavedControlsScale() {
-    const savedScale = Number(localStorage.getItem(CONTROLS_SCALE_STORAGE_KEY));
-    return Number.isFinite(savedScale) && savedScale >= MIN_CONTROLS_SCALE && savedScale <= MAX_CONTROLS_SCALE
+    let storedScale = localStorage.getItem(CONTROLS_SCALE_STORAGE_KEY);
+    if (storedScale === null) {
+        storedScale = localStorage.getItem(`${CONTROLS_SCALE_STORAGE_KEY}:quran`);
+    }
+
+    const savedScale = Number(storedScale);
+    return storedScale !== null && Number.isFinite(savedScale) &&
+        savedScale >= MIN_CONTROLS_SCALE && savedScale <= MAX_CONTROLS_SCALE
         ? savedScale
         : DEFAULT_CONTROLS_SCALE;
 }

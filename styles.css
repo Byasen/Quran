@@ -332,7 +332,7 @@ p, .verse {
 .pageimg {
     position: relative;
     flex: 0 0 auto;
-    width: var(--quran-page-zoom, 50%);
+    width: var(--quran-page-width, 50%);
     max-width: none;
     height: auto;
     margin-inline: auto;

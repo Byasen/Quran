@@ -390,6 +390,12 @@ function highlightSelectedChapterAndVerse() {
 
 function showMobileColumn(className) {
     const columns = ['pageColoumn', 'verseColoumn', 'searchColoumn', 'topicColoumn'];
+    const zoomTabByColumn = {
+        pageColoumn: 'quran',
+        verseColoumn: 'tafseer',
+        searchColoumn: 'search',
+        topicColoumn: 'notes'
+    };
     const verseSelectionControl = document.querySelector('.verseSelectionControl');
     columns.forEach(col => {
         const el = document.querySelector(`.${col}`);
@@ -400,6 +406,10 @@ function showMobileColumn(className) {
     if (target) target.classList.add('mobile-active');
     if (verseSelectionControl) {
         verseSelectionControl.hidden = !['pageColoumn', 'verseColoumn'].includes(className);
+    }
+    const zoomTab = zoomTabByColumn[className];
+    if (zoomTab) {
+        setActivePageZoomTab(zoomTab);
     }
     document.querySelectorAll('.mobileColumnSelector [data-column]').forEach(button => {
         const isActive = button.dataset.column === className;
