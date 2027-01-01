@@ -25,15 +25,28 @@ function saveState() {
         repeat, // save repeat
         silence, // save silence (already in ms)
         reciter,
+        audioSettingsVersion: 1,
         tafseer
     }, null, 2);
 }
 
 
 
-async function loadState(jsonString) {
+async function loadState(jsonString, fromLocalStorage = false) {
     try {
         const data = JSON.parse(jsonString);
+
+        const hasLegacyAudioDefaults = fromLocalStorage
+            && data.audioSettingsVersion === undefined
+            && data.repeat === 1
+            && data.silence === 0
+            && data.reciter === 'khalifah_alteneagy';
+        if (hasLegacyAudioDefaults) {
+            data.repeat = 0;
+            data.reciter = 'alhosary';
+            data.audioSettingsVersion = 1;
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data, null, 2));
+        }
 
         // Update global variables
         topicName = data.topicName || '';
@@ -46,9 +59,9 @@ async function loadState(jsonString) {
         selectThisVerseAndScrollMid(chapterNumberGlobal, verseNumberGlobal);
 
         // New: Load repeat and silence (with fallback values)
-        repeat = data.repeat !== undefined ? data.repeat : 1;
+        repeat = data.repeat !== undefined ? data.repeat : 0;
         silence = data.silence !== undefined ? data.silence : 0;
-        reciter = data.reciter || 'khalifah_alteneagy';
+        reciter = data.reciter || 'alhosary';
 
         tafseer = data.tafseer !== undefined ? data.tafseer : "ma3any";
         
@@ -195,7 +208,7 @@ function saveStateToLocal() {
 async function loadStateFromLocal() {
     const jsonData = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (jsonData) {
-        loadState(jsonData);
+        loadState(jsonData, true);
     } else {
         selectRandomVerse();
         selectRandomWordAndSearch();

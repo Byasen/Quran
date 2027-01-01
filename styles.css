@@ -781,7 +781,9 @@ label {
 
     .playControl2 > div {
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
     }
 
     .playControl2 label,
@@ -790,8 +792,17 @@ label {
     }
 
     .playControl2 select {
+        flex: 1;
+        width: auto;
+        margin: 0;
         border-radius: 6px;
         border: 1px solid #ccc;
+    }
+
+    .playControl2 label {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
     }
 
 .verseColoumn.mobile-active,
@@ -835,6 +846,36 @@ label {
     padding: 0;
     border: 0;
     background: transparent;
+}
+
+.topicToolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--page-background);
+}
+
+.topicToolbar .topicControl1,
+.topicToolbar .topicControl2 {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.topicToolbar .topicControl1 {
+    flex: 1 1 auto;
+}
+
+.topicToolbar .topicControl2 {
+    flex: 0 0 auto;
 }
 
 .verseControl2 {
@@ -892,11 +933,23 @@ label {
     cursor: pointer;
 }
 
+.searchControl button {
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
+}
+
 .searchControl button img,
 .topicControl1 button img,
 .topicControl2 button img {
     width: 18px;
     height: 18px;
+}
+
+.searchControl button img {
+    width: 16px;
+    height: 16px;
 }
 
 .verseSearchInputclass {

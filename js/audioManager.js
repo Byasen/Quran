@@ -1,9 +1,10 @@
 let audioPlayer = document.getElementById('audioPlayer');
 let autoPlay = false;
-let repeat = 2;
-let silence = 5; // seconds or "1X", "2X", "3X"
+let repeat = 0;
+let silence = 0; // seconds or "1X", "2X", "3X"
 let reciter = 'alhosary';
 let playCount = 0; // repeat counter
+let silenceTimeout = null;
 
 // DOM elements
 const reciterSelect = document.getElementById('reciter');
@@ -16,6 +17,7 @@ const settingsBtn = document.getElementById("settingsBtn");
 const playControl2 = document.getElementById("playControl2");
 
 // ------------------ Setup UI ------------------
+reciterSelect.value = reciter;
 
 // Reciter change
 reciterSelect.addEventListener('change', () => {
@@ -24,7 +26,7 @@ reciterSelect.addEventListener('change', () => {
 });
 
 // Repeat dropdown
-const repeatOptions = [1, 2, 3, 5, 7, 10, 20];
+const repeatOptions = [0, 1, 2, 3, 5, 7, 10, 20];
 repeatOptions.forEach(num => {
     const option = document.createElement('option');
     option.value = num;
@@ -38,7 +40,7 @@ repeatSelect.addEventListener('change', () => {
 });
 
 // Silence dropdown
-const silenceOptionsSec = [0, 5, 10, 15, 25, 40, 60];
+const silenceOptionsSec = Array.from({ length: 16 }, (_, seconds) => seconds);
 silenceOptionsSec.forEach(sec => {
     const option = document.createElement('option');
     option.value = sec;
@@ -128,34 +130,29 @@ function getSilenceSeconds() {
 }
 
 function playSilence(seconds, callback) {
+    clearSilenceTimeout();
+
     if (seconds <= 0) {
         callback();
         return;
     }
 
-    // Match available silence files (5,10,15,25,40,60)
-    const availableSilences = [5, 10, 15, 25, 40, 60];
-    let closest = availableSilences.reduce((a, b) =>
-        Math.abs(b - seconds) < Math.abs(a - seconds) ? b : a
-    );
-
-    const silenceFile = `data/sounds/silence${closest}s.mp3`;
-    const silentAudio = new Audio(silenceFile);
-
-    silentAudio.onended = () => callback();
-    silentAudio.onerror = () => {
-        console.warn(`Missing silence file: ${silenceFile}`);
+    silenceTimeout = window.setTimeout(() => {
+        silenceTimeout = null;
         callback();
-    };
+    }, seconds * 1000);
+}
 
-    silentAudio.play().catch(err => {
-        console.warn("Silence playback blocked:", err);
-        callback();
-    });
+function clearSilenceTimeout() {
+    if (silenceTimeout !== null) {
+        window.clearTimeout(silenceTimeout);
+        silenceTimeout = null;
+    }
 }
 
 
 function stopAudio() {
+    clearSilenceTimeout();
     if (audioPlayer) {
         audioPlayer.pause();
         audioPlayer.src = "";
@@ -238,6 +235,7 @@ function loadVerseAudio(chapter, verse) {
 }
 
 function handleAudioVerseChange(chapter, verse) {
+    clearSilenceTimeout();
     playCount = 0;
     loadVerseAudio(chapter, verse);
 

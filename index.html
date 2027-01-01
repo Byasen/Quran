@@ -85,20 +85,22 @@
         </div>
 
         <div id="topicResults" class="topicColoumn">
-            <div class="topicControl1">
-                <button type="button" aria-label="إضافة الآية الحالية" onclick="addCurrentVerse()">
-                    <img src="assets/plus.svg" alt="">
-                </button> 
-                <select id="topicVerseSelect" class="verseSelectClass"></select>
-                <select id="topicChapterSelect" class="chapterSelectClass"></select>
-            </div>
-            <div class="topicControl2">
-                <button type="button" aria-label="حفظ المواضيع" onclick="saveStateToFirebase()">
-                    <img src="assets/save.svg" alt="">
-                </button>
-                <button type="button" aria-label="تحميل المواضيع" onclick="loadStateFromFirebase()">
-                    <img src="assets/repeat.svg" alt="">
-                </button>               
+            <div class="topicToolbar">
+                <div class="topicControl1">
+                    <button type="button" aria-label="إضافة الآية الحالية" onclick="addCurrentVerse()">
+                        <img src="assets/plus.svg" alt="">
+                    </button>
+                    <select id="topicVerseSelect" class="verseSelectClass"></select>
+                    <select id="topicChapterSelect" class="chapterSelectClass"></select>
+                </div>
+                <div class="topicControl2">
+                    <button type="button" aria-label="حفظ المواضيع" onclick="saveStateToFirebase()">
+                        <img src="assets/save.svg" alt="">
+                    </button>
+                    <button type="button" aria-label="تحميل المواضيع" onclick="loadStateFromFirebase()">
+                        <img src="assets/repeat.svg" alt="">
+                    </button>
+                </div>
             </div>            
             <div id="topicResults2Id" class="topicResults2">
                 <label for="topicSelect" style="direction: rtl; text-align: right; margin-bottom: 3%;">اسم الباب :</label>
