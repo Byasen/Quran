@@ -1,7 +1,7 @@
 const CONTROLS_SCALE_STORAGE_KEY = 'quranControlsScale';
 const DEFAULT_CONTROLS_SCALE = 100;
-const MIN_CONTROLS_SCALE = 70;
-const MAX_CONTROLS_SCALE = 150;
+const MIN_CONTROLS_SCALE = 50;
+const MAX_CONTROLS_SCALE = 300;
 const CONTROLS_SCALE_STEP = 10;
 
 const appHeader = document.querySelector('.appHeader');

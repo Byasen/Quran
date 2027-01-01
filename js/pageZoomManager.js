@@ -1,7 +1,7 @@
 const PAGE_ZOOM_STORAGE_KEY = 'quranPageZoom';
 const DEFAULT_PAGE_ZOOM = 50;
-const MIN_PAGE_ZOOM = 20;
-const MAX_PAGE_ZOOM = 200;
+const MIN_PAGE_ZOOM = 10;
+const MAX_PAGE_ZOOM = 100;
 const PAGE_ZOOM_STEP = 10;
 
 const pageResults = document.getElementById('pageResultsId');
