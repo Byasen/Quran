@@ -1,6 +1,13 @@
 
-html, body {
+:root {
+    --page-background: #FFFFFF;
+}
+
+html,
+body {
+    min-height: 100%;
     overscroll-behavior-y: none;  /* Prevent pull-to-refresh */
+    background-color: var(--page-background);
 }
 
 .overall {
