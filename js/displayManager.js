@@ -309,11 +309,11 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
 
     const widthScale = containerWidth / imageWidth;
     const heightScale = containerHeight / imageHeight;
-    const scale = Math.min(widthScale, heightScale);
+    const scale = Math.max(widthScale, heightScale);
 
     overlay.style.width = `${imageWidth * scale}px`;
     overlay.style.height = `${imageHeight * scale}px`;
-    overlay.style.transform = '';
+    overlay.style.transform = 'translate(-50%, -50%)';
     overlay.innerHTML = '';
 
     regions.forEach(region => {
@@ -357,6 +357,14 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
     highlightSelectedChapterAndVerse();
 }
 
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.pageimg img').forEach(image => {
+        const regions = window[`lastRenderedRegions_${image.parentElement.id}`];
+        if (regions) {
+            renderBoundingBoxesForPage(regions, image, image.parentElement.id);
+        }
+    });
+});
 
 
 
@@ -389,6 +397,11 @@ function showMobileColumn(className) {
 
     const target = document.querySelector(`.${className}`);
     if (target) target.classList.add('mobile-active');
+    document.querySelectorAll('.mobileColumnSelector [data-column]').forEach(button => {
+        const isActive = button.dataset.column === className;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+    });
     saveState();
     
 }

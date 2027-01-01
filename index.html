@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مذكرة القرآن الكريم</title>
     <link rel="stylesheet" href="styles.css">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#F3F6F7">
 
 </head>
 <body id=content>
@@ -14,77 +14,97 @@
 
 <div class="overall">
 
-    <div class="mobileColumnSelector" id="mobileColumnSelectorID">
-
-        <button onclick="showMobileColumn('pageColoumn')">
-            <img src="assets/book-open.svg" alt="Settings">
-        </button>        
-        <button onclick="showMobileColumn('verseColoumn')">
-            <img src="assets/book-quran.svg" alt="Stop">
-        </button>
-        <button onclick="showMobileColumn('searchColoumn')">
-            <img src="assets/magnifying-glass.svg" alt="Forward">
-        </button>
-    </div>
+    <header class="appHeader">
+        <div class="appBrand">
+            <img src="assets/book-quran.svg" alt="">
+            <div>
+                <h1>مذكرة القرآن الكريم</h1>
+                <p>قراءة، تفسير، وبحث</p>
+            </div>
+        </div>
+        <nav class="mobileColumnSelector" id="mobileColumnSelectorID" aria-label="التنقل الرئيسي">
+            <button type="button" data-column="pageColoumn" aria-label="المصحف" aria-pressed="false" onclick="showMobileColumn('pageColoumn')">
+                <img src="assets/book-open.svg" alt="">
+                <span>المصحف</span>
+            </button>
+            <button type="button" data-column="verseColoumn" aria-label="التفسير" aria-pressed="false" onclick="showMobileColumn('verseColoumn')">
+                <img src="assets/book-quran.svg" alt="">
+                <span>التفسير</span>
+            </button>
+            <button type="button" data-column="searchColoumn" aria-label="البحث" aria-pressed="false" onclick="showMobileColumn('searchColoumn')">
+                <img src="assets/magnifying-glass.svg" alt="">
+                <span>البحث</span>
+            </button>
+            <button type="button" data-column="topicColoumn" aria-label="ملاحظات" aria-pressed="false" onclick="showMobileColumn('topicColoumn')">
+                <img src="assets/box-archive.svg" alt="">
+                <span>ملاحظات</span>
+            </button>
+        </nav>
+    </header>
 
     <div class="mainContainer">
 
         <div class="pageColoumn">
-
-            <div class="playControl1">
-                <button id="playOneAudioBtn" title="PlayOne">
-                    <img src="assets/step-forward.svg" alt="Play">
-                </button>
-                <button id="playAudioBtn" title="AutoPlay">
-                    <img src="assets/play.svg" alt="Forward">
-                </button>
-                <button id="stopAudioBtn" title="Stop">
-                    <img src="assets/stop.svg" alt="Stop">
-                </button>
-                <button id="settingsBtn" title="Settings">
-                    <img src="assets/gear.svg" alt="Settings">
-                </button>
-            </div>
-
-            <!-- PlayControl2 overlay (hidden until settings clicked) -->
-            <div class="playControl2" id="playControl2">
-                <div>
-                    <select id="reciter" style="width: fit-content;">
-                        <option value="abdullah_basfar">عبدالله بصفر</option>
-                        <option value="alaafasy">العفاسي</option>
-                        <option value="alhosary">الحصري</option>
-                        <option value="aly_gaber">علي جابر</option>
-                        <option value="khalifah_alteneagy">خليفة الطنيجي</option>
-                    </select>
-                    <label for="reciter">القارئ</label>
-                </div>
-                <div>
-                    <select id="silenceSelect" class="dropMenu" style="width: fit-content;"></select>
-                    <label for="silenceSelect">الصمت</label>
-                </div>
-                <div>
-                    <select id="repeatSelect" style="width: fit-content;"></select>
-                    <label for="repeatSelect">تكرار</label>
-                </div>
-            </div>
-
-            <!-- Verse controls -->
-            <div class="verseControl1">
-            <button onclick="incrementVerse()">&#60;</button>
-            <select id="verseSelect" class="verseSelectClass" onchange="onVerseChange()"></select>
-            <button onclick="decrementVerse()">&#62;</button>
-            <select id="chapterSelect" class="chapterSelectClass" onchange="onChapterChange()"></select>
-            </div>
-
             <div id="pageResultsId" class="pageResults"></div>
+
+            <div class="pageControls">
+                <h2 class="panelHeading">المصحف</h2>
+                <div class="playControl1">
+                    <button id="playOneAudioBtn" title="PlayOne" aria-label="تشغيل الآية">
+                        <img src="assets/step-forward.svg" alt="">
+                    </button>
+                    <button id="playAudioBtn" title="AutoPlay" aria-label="تشغيل متتابع">
+                        <img src="assets/play.svg" alt="">
+                    </button>
+                    <button id="stopAudioBtn" title="Stop" aria-label="إيقاف التلاوة">
+                        <img src="assets/stop.svg" alt="">
+                    </button>
+                    <button id="settingsBtn" title="Settings" aria-label="إعدادات التلاوة">
+                        <img src="assets/gear.svg" alt="">
+                    </button>
+                </div>
+
+                <!-- PlayControl2 overlay (hidden until settings clicked) -->
+                <div class="playControl2" id="playControl2">
+                    <div>
+                        <select id="reciter">
+                            <option value="abdullah_basfar">عبدالله بصفر</option>
+                            <option value="alaafasy">العفاسي</option>
+                            <option value="alhosary">الحصري</option>
+                            <option value="aly_gaber">علي جابر</option>
+                            <option value="khalifah_alteneagy">خليفة الطنيجي</option>
+                        </select>
+                        <label for="reciter">القارئ</label>
+                    </div>
+                    <div>
+                        <select id="silenceSelect" class="dropMenu"></select>
+                        <label for="silenceSelect">الصمت</label>
+                    </div>
+                    <div>
+                        <select id="repeatSelect"></select>
+                        <label for="repeatSelect">تكرار</label>
+                    </div>
+                </div>
+
+                <!-- Verse controls -->
+                <div class="verseControl1">
+                    <button onclick="incrementVerse()">&#60;</button>
+                    <select id="verseSelect" class="verseSelectClass" onchange="onVerseChange()"></select>
+                    <button onclick="decrementVerse()">&#62;</button>
+                    <select id="chapterSelect" class="chapterSelectClass" onchange="onChapterChange()"></select>
+                </div>
+                <p class="readerHint">مرّر للتنقل بين صفحات المصحف</p>
+            </div>
 
         </div> <!-- end pageColoumn -->
 
         <div id="verseColoumnId" class="verseColoumn">
+            <h2 class="panelHeading">تفسير الآية</h2>
             <div class="verseResults1" hidden>
                 <p id="verseDisplay"></p>
             </div>
             <div class="verseControl2">
+                <label for="analysisSelect">التفسير</label>
                 <select id="analysisSelect">
                     <option value="ma3any">معاني المفردات</option>
                     <option value="baghawy">البغوي</option>
@@ -98,7 +118,6 @@
                     <option value="waseet">الوسيط</option>
                     <option value="alkhareet">خرائط القرآن</option>
                 </select>
-                <label for="analysisSelect">التفسير</label>
             </div>
             <div class="verseResults2">
                 <p id="meaningsDisplay"></p>
@@ -107,9 +126,10 @@
 
 
         <div id="searchResults" class="searchColoumn">
+            <h2 class="panelHeading">البحث في القرآن</h2>
             <div class="searchControl">
-                <button onclick="searchInCSVClearCurrent()">
-                    <img src="assets/magnifying-glass.svg" alt="Play">
+                <button type="button" aria-label="بحث جديد" onclick="searchInCSVClearCurrent()">
+                    <img src="assets/magnifying-glass.svg" alt="">
                 </button>                
                 <input type="text" id="verseSearchInput" placeholder="ابحث عن كلمة" class="verseSearchInputclass" />
             </div>
@@ -119,25 +139,25 @@
         </div>
 
         <div id="topicResults" class="topicColoumn">
+            <h2 class="panelHeading">المواضيع والآيات</h2>
             <div class="topicControl1">
-                <button onclick="addCurrentVerse()">
-                    <img src="assets/plus.svg" alt="Settings">
+                <button type="button" aria-label="إضافة الآية الحالية" onclick="addCurrentVerse()">
+                    <img src="assets/plus.svg" alt="">
                 </button> 
                 <select id="topicVerseSelect" class="verseSelectClass"></select>
                 <select id="topicChapterSelect" class="chapterSelectClass"></select>
             </div>
             <div class="topicControl2">
-                <button onclick="saveStateToFirebase()">
-                    <img src="assets/save.svg" alt="Settings">
+                <button type="button" aria-label="حفظ المواضيع" onclick="saveStateToFirebase()">
+                    <img src="assets/save.svg" alt="">
                 </button>
-                <button onclick="loadStateFromFirebase()">
-                    <img src="assets/repeat.svg" alt="Settings">
+                <button type="button" aria-label="تحميل المواضيع" onclick="loadStateFromFirebase()">
+                    <img src="assets/repeat.svg" alt="">
                 </button>               
             </div>            
             <div id="topicResults2Id" class="topicResults2">
+                <label for="topicSelect" style="direction: rtl; text-align: right; margin-bottom: 3%;">اسم الباب :</label>
                 <input id="topicSelect" class="topicSelectClass" placeholder="">
-                <label style="direction: rtl; text-align: right; margin-bottom: 3%; ;">اسم الباب :</label>
-                <div></div>
                 <label style="direction: rtl; text-align: right; margin-bottom: 3%; ">الآيات ذات الصلة :</label>
                 <div id="stackedVerses"></div>
             </div>
