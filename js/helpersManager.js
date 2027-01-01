@@ -65,54 +65,6 @@ function decrementVerse() {
 
 
 
-function handleScroll(direction) { 
-    return new Promise((resolve) => {
-        const container = document.getElementById("pageResultsId");
-        const start = container.scrollTop;
-        let target;
-
-        if (direction === "top") {
-            target = 0;
-        } else if (direction === "bottom") {
-            target = container.scrollHeight - container.clientHeight;
-        } else if (direction === "middle") {
-            target = (container.scrollHeight - container.clientHeight) / 2;
-        } else {
-            resolve();
-            return;
-        }
-
-        const distance = Math.abs(target - start);
-
-        // Duration proportional to distance (e.g., 1ms per pixel), with min/max
-        const duration = distance*3;
-
-        const startTime = performance.now();
-
-        function easeInOutQuad(t) {
-            return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-        }
-
-        function step(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easedProgress = easeInOutQuad(progress);
-
-            container.scrollTop = start + (target - start) * easedProgress;
-
-            if (elapsed < duration) {
-                requestAnimationFrame(step);
-            } else {
-                resolve(); // ✅ animation finished
-            }
-        }
-
-        requestAnimationFrame(step);
-    });
-}
-
-
-
 // Select a random word from the 5th column of the Quran CSV and search for it
 async function selectRandomWordAndSearch() {
     const response = await fetch('data/quranText.csv');

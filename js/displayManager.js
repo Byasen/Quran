@@ -1,6 +1,8 @@
 
 // Global cache: { source: { index: {...}, [chapterNumber]: [availableVerses] } }
 const tafseerCache = {};
+const quranPageCount = 604;
+let quranPagesObserver;
 
 /**
  * Load available verses for a given chapter and tafseer source
@@ -165,40 +167,79 @@ async function displayVerseWithAnalyses() {
 async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
     try {
         const response = await fetch(`data/surah/surah_${surahNumber}.json`);
+        if (!response.ok) {
+            throw new Error(`Surah file not found: ${surahNumber}`);
+        }
         const surahData = await response.json();
 
-        const pagesContainer = document.getElementById('pageResultsId');
-        pagesContainer.innerHTML = ''; // clear previous pages
-
-        let selectedPage;
-
-        const verseInfo = surahData.verses.find(v => v.number === parseInt(selectedVerse));
-        selectedPage = verseInfo ? verseInfo.page : surahData.start_page;
-
-        // Pages to load: previous, current, next
-        let pagesToLoad = [selectedPage - 1, selectedPage, selectedPage + 1];
-
-        for (let page of pagesToLoad) {
-            await loadQuranPage(page, pagesContainer);
+        const chapterSelect = document.getElementById('chapterSelect');
+        const verseSelect = document.getElementById('verseSelect');
+        if (chapterSelect.value !== String(surahNumber) ||
+            verseSelect.value !== String(selectedVerse)) {
+            return;
         }
 
-        // Store range of loaded pages for dynamic expansion
-        pagesContainer.dataset.loadedStart = Math.min(...pagesToLoad);
-        pagesContainer.dataset.loadedEnd = Math.max(...pagesToLoad);
+        const pagesContainer = document.getElementById('pageResultsId');
+        const verseInfo = surahData.verses.find(v => v.number === parseInt(selectedVerse));
+        const selectedPage = verseInfo ? verseInfo.page : surahData.start_page;
 
+        if (!pagesContainer.dataset.initialized) {
+            initializeQuranPages(pagesContainer);
+        }
+
+        const targetPage = document.getElementById(`page_${selectedPage}`);
+        const containerRect = pagesContainer.getBoundingClientRect();
+        const targetRect = targetPage.getBoundingClientRect();
+        const isTargetVisible = targetRect.bottom > containerRect.top &&
+            targetRect.top < containerRect.bottom;
+
+        if (!isTargetVisible) {
+            pagesContainer.scrollTop = targetPage.offsetTop;
+        }
+
+        highlightSelectedChapterAndVerse();
     } catch (err) {
         console.error(`Error loading surah ${surahNumber}:`, err);
     }
 
 }
 
-async function loadQuranPage(page, pagesContainer, prepend = false) {
-    // Avoid duplicate loading
-    if (document.getElementById(`page_${page}`)) return;
+function initializeQuranPages(pagesContainer) {
+    pagesContainer.innerHTML = '';
+    quranPagesObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const page = Number(entry.target.dataset.page);
+            if (entry.isIntersecting) {
+                loadQuranPage(page, entry.target);
+            } else {
+                unloadQuranPage(entry.target);
+            }
+        });
+    }, {
+        root: pagesContainer,
+        rootMargin: '200% 0px'
+    });
 
-    const pageDiv = document.createElement('div');
-    pageDiv.classList.add('pageimg');
-    pageDiv.id = `page_${page}`;
+    for (let page = 1; page <= quranPageCount; page++) {
+        const pageDiv = document.createElement('div');
+        pageDiv.classList.add('pageimg');
+        pageDiv.id = `page_${page}`;
+        pageDiv.dataset.page = page;
+
+        const pageNumber = document.createElement('span');
+        pageNumber.classList.add('page-number');
+        pageNumber.textContent = page;
+        pageDiv.appendChild(pageNumber);
+
+        pagesContainer.appendChild(pageDiv);
+        quranPagesObserver.observe(pageDiv);
+    }
+
+    pagesContainer.dataset.initialized = 'true';
+}
+
+function loadQuranPage(page, pageDiv) {
+    if (pageDiv.querySelector('img')) return;
 
     const img = document.createElement('img');
     img.src = `data/png/${page}.png`;
@@ -207,11 +248,19 @@ async function loadQuranPage(page, pagesContainer, prepend = false) {
     const overlay = document.createElement('div');
     overlay.classList.add('overlay-layer');
 
-    pageDiv.appendChild(img);
+    pageDiv.insertBefore(img, pageDiv.firstChild);
     pageDiv.appendChild(overlay);
-
-    pagesContainer.appendChild(pageDiv);
+    pageDiv.classList.add('has-page-image');
     img.onload = () => initializeVerseHighlightingForPage(img, pageDiv.id);
+    img.onerror = () => unloadQuranPage(pageDiv);
+}
+
+function unloadQuranPage(pageDiv) {
+    const image = pageDiv.querySelector('img');
+    const overlay = pageDiv.querySelector('.overlay-layer');
+    if (image) image.remove();
+    if (overlay) overlay.remove();
+    pageDiv.classList.remove('has-page-image');
 }
 
 
@@ -244,7 +293,9 @@ function initializeVerseHighlightingForPage(imageElement, containerId) {
 
 function renderBoundingBoxesForPage(regions, imageElement, containerId) {
     const imageContainer = document.getElementById(containerId);
-    const overlay = imageContainer.querySelector('.overlay-layer');
+    const overlay = imageContainer?.querySelector('.overlay-layer');
+
+    if (!overlay || !imageElement.isConnected) return;
 
     if (!imageElement.complete) {
         imageElement.onload = () => renderBoundingBoxesForPage(regions, imageElement, containerId);
@@ -296,20 +347,7 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
 
 
 
-            const pagesContainer = document.getElementById('pageResultsId');
-            const currentPage = parseInt(box.dataset.page);
-
-            const loadedStart = parseInt(pagesContainer.dataset.loadedStart);
-            const loadedEnd = parseInt(pagesContainer.dataset.loadedEnd);
-
-            if (currentPage === loadedStart || currentPage === loadedEnd) {
-                handleScroll(currentPage === loadedStart ? "top" : "bottom")
-                    .then(() => {
-                        selectThisVerseAndScrollMid(region.chapter, region.verse);
-                    });
-            }else {
-                selectThisVerseAndScrollMidNoPageLoad(region.chapter, region.verse);
-            }
+            selectThisVerseAndScrollMidNoPageLoad(region.chapter, region.verse);
 
         });
         overlay.appendChild(box);
@@ -385,20 +423,4 @@ function checkMobileMode() {
     } else {
         mobileColumnSelector.style.display = 'none';
     }
-}
-
-
-
-const container = document.getElementById("pageResultsId");
-
-const observer = new MutationObserver(() => {
-  setTimeout(() => scrollToMiddle(container), 0);
-});
-
-observer.observe(container, { childList: true, subtree: true });
-
-function scrollToMiddle(el) {
-  if (el.scrollHeight > el.clientHeight) {
-    el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
-  }
 }

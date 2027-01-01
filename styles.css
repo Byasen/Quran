@@ -173,6 +173,7 @@ p, .verse {
 .pageResults {
     flex: 1;
     margin-top: 2%;
+    min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
     display: flex;
@@ -190,6 +191,28 @@ p, .verse {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #d5d5d5;
+    background: #fff;
+}
+
+.pageimg.has-page-image {
+    border-color: transparent;
+    background: transparent;
+}
+
+.page-number {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #777;
+    font-size: 24px;
+    z-index: 0;
+}
+
+.pageimg.has-page-image .page-number {
+    display: none;
 }
 
 /* Image will be scaled proportionally, based on the container's width or height */
