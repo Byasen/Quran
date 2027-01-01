@@ -355,7 +355,14 @@ function showMobileColumn(className) {
     
 }
 
+function openSectionFromLink() {
+    const params = new URLSearchParams(window.location.search);
+    if (window.location.hash === '#topics' || params.get('section') === 'topics') {
+        showMobileColumn('topicColoumn');
+    }
+}
 
+window.addEventListener('hashchange', openSectionFromLink);
 
 
 // Show the mobileColumnSelector only in mobile mode

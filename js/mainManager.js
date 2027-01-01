@@ -58,7 +58,8 @@ window.onload = async function () {
     loadAnalysisOptions();
     await loadMetadata(); // Initialize the page by loading metadata
     await loadCSVData(); // Load `quranText.csv` file
-    loadStateFromLocal(); // Load the state from local storage
+    await loadStateFromLocal(); // Load the state from local storage
+    openSectionFromLink();
 };
 
 
