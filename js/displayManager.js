@@ -125,6 +125,7 @@ async function fetchVerseWithAnalyses(chapterNumber, verseNumber) {
 
 document.getElementById('analysisSelect').addEventListener('change', displayVerseWithAnalyses);
 
+let pendingVerseCenter = null;
 
 async function displayVerseWithAnalyses() {
     const chapterSelect = document.getElementById('chapterSelect');
@@ -165,6 +166,16 @@ async function displayVerseWithAnalyses() {
 
 
 async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
+    const chapterSelect = document.getElementById('chapterSelect');
+    const verseSelect = document.getElementById('verseSelect');
+    if (chapterSelect.value === String(surahNumber) &&
+        verseSelect.value === String(selectedVerse)) {
+        pendingVerseCenter = {
+            chapter: String(surahNumber),
+            verse: String(selectedVerse)
+        };
+    }
+
     try {
         const response = await fetch(`data/surah/surah_${surahNumber}.json`);
         if (!response.ok) {
@@ -172,8 +183,6 @@ async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
         }
         const surahData = await response.json();
 
-        const chapterSelect = document.getElementById('chapterSelect');
-        const verseSelect = document.getElementById('verseSelect');
         if (chapterSelect.value !== String(surahNumber) ||
             verseSelect.value !== String(selectedVerse)) {
             return;
@@ -198,10 +207,35 @@ async function displayQuranPagesWithHighlight(surahNumber, selectedVerse) {
         }
 
         highlightSelectedChapterAndVerse();
+        centerVerseInReader(surahNumber, selectedVerse);
     } catch (err) {
         console.error(`Error loading surah ${surahNumber}:`, err);
     }
 
+}
+
+function centerVerseInReader(chapter, verse) {
+    const pagesContainer = document.getElementById('pageResultsId');
+    const selectedBox = pagesContainer?.querySelector(
+        `.overlay-box.highlighted[data-chapter="${chapter}"][data-verse="${verse}"]`
+    );
+    if (!pagesContainer || !selectedBox || pagesContainer.clientHeight === 0) {
+        return false;
+    }
+
+    const containerRect = pagesContainer.getBoundingClientRect();
+    const verseRect = selectedBox.getBoundingClientRect();
+    const centerOffset = verseRect.top - containerRect.top - pagesContainer.clientTop
+        - (pagesContainer.clientHeight - verseRect.height) / 2;
+    if (Math.abs(centerOffset) > 1) {
+        pagesContainer.scrollTo({
+            top: pagesContainer.scrollTop + centerOffset,
+            behavior: 'smooth'
+        });
+    }
+
+    pendingVerseCenter = null;
+    return true;
 }
 
 function initializeQuranPages(pagesContainer) {
@@ -355,6 +389,9 @@ function renderBoundingBoxesForPage(regions, imageElement, containerId) {
 
     window[`lastRenderedRegions_${containerId}`] = regions;
     highlightSelectedChapterAndVerse();
+    if (pendingVerseCenter) {
+        centerVerseInReader(pendingVerseCenter.chapter, pendingVerseCenter.verse);
+    }
 }
 
 window.addEventListener('resize', () => {
@@ -404,6 +441,15 @@ function showMobileColumn(className) {
 
     const target = document.querySelector(`.${className}`);
     if (target) target.classList.add('mobile-active');
+    if (className === 'pageColoumn' && pendingVerseCenter) {
+        const verseToCenter = pendingVerseCenter;
+        requestAnimationFrame(() => {
+            if (pendingVerseCenter !== verseToCenter) return;
+            if (!centerVerseInReader(verseToCenter.chapter, verseToCenter.verse)) {
+                displayQuranPagesWithHighlight(verseToCenter.chapter, verseToCenter.verse);
+            }
+        });
+    }
     if (verseSelectionControl) {
         verseSelectionControl.hidden = !['pageColoumn', 'verseColoumn'].includes(className);
     }

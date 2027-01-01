@@ -5,6 +5,8 @@ let silence = 0; // seconds or "1X", "2X", "3X"
 let reciter = 'alhosary';
 let playCount = 0; // repeat counter
 let silenceTimeout = null;
+let audioLoadId = 0;
+let playbackGeneration = 0;
 
 // DOM elements
 const reciterSelect = document.getElementById('reciter');
@@ -57,6 +59,9 @@ silenceSelect.addEventListener('change', () => {
 // Play / Stop buttons
 playBtn.addEventListener('click', () => {
     if (!autoPlay) {
+        clearSilenceTimeout();
+        playbackGeneration++;
+        playCount = 0;
         autoPlay = true;
         loadVerseAudio(getCurrentChapter(), getCurrentVerse());
         initAudioPlayer();
@@ -69,6 +74,9 @@ stopBtn.addEventListener('click', () => {
 });
 
 playOneBtn.addEventListener('click', () => {
+    clearSilenceTimeout();
+    playbackGeneration++;
+    playCount = 0;
     autoPlay = false;
     loadVerseAudio(getCurrentChapter(), getCurrentVerse());
     initAudioPlayer();
@@ -90,21 +98,27 @@ function initAudioPlayer() {
     if (!audioPlayer) return;
 
     stopBtn.classList.add('playing');
+    const activeLoadId = audioLoadId;
 
     audioPlayer.onended = function () {
-        playCount++;
+        if (activeLoadId !== audioLoadId) return;
 
         if (playCount < repeat) {
+            playCount++;
+            const activeGeneration = playbackGeneration;
             // Repeat current verse after silence
             playSilence(getSilenceSeconds(), () => {
+                if (activeLoadId !== audioLoadId || activeGeneration !== playbackGeneration) return;
                 audioPlayer.currentTime = 0;
-                audioPlayer.play().catch(err => console.warn("Play blocked:", err));
+                playLoadedAudio(activeLoadId);
             });
         } else if (autoPlay) {
             if (!isAtLastVerse()) {
                 incrementVerse();
                 playCount = 0;
+                const activeGeneration = playbackGeneration;
                 playSilence(getSilenceSeconds(), () => {
+                    if (activeLoadId !== audioLoadId || activeGeneration !== playbackGeneration) return;
                     handleAudioVerseChange(getCurrentChapter(), getCurrentVerse());
                 });
             } else {
@@ -150,10 +164,23 @@ function clearSilenceTimeout() {
     }
 }
 
+function playLoadedAudio(loadId) {
+    audioPlayer.play().catch(error => {
+        if (loadId !== audioLoadId) return;
+        console.warn("Play blocked:", error);
+        autoPlay = false;
+        clearSilenceTimeout();
+        stopBtn.classList.remove('playing');
+    });
+}
 
 function stopAudio() {
+    playbackGeneration++;
+    audioLoadId++;
     clearSilenceTimeout();
     if (audioPlayer) {
+        audioPlayer.oncanplay = null;
+        audioPlayer.onerror = null;
         audioPlayer.pause();
         audioPlayer.src = "";
         audioPlayer.load();
@@ -164,13 +191,6 @@ function stopAudio() {
 function isAtLastVerse() {
     const verseSelect = document.getElementById('verseSelect');
     return verseSelect.selectedIndex === verseSelect.options.length - 1;
-}
-
-function incrementVerse() {
-    const verseSelect = document.getElementById('verseSelect');
-    if (verseSelect.selectedIndex < verseSelect.options.length - 1) {
-        verseSelect.selectedIndex++;
-    }
 }
 
 function padNumber(num) {
@@ -191,18 +211,23 @@ function getCurrentVerse() {
 function loadVerseAudio(chapter, verse) {
     if (!audioPlayer) return;
 
+    const loadId = ++audioLoadId;
     const chapter_padded = padNumber(chapter);
     const verse_padded = padNumber(verse);
     const audioPath = `data/sounds/${reciter}/${chapter_padded}${verse_padded}.mp3`;
 
+    audioPlayer.pause();
+    audioPlayer.oncanplay = null;
+    audioPlayer.onerror = null;
     audioPlayer.src = audioPath;
-    audioPlayer.load();
     showLoadingStatus(`Loading verse ${chapter}:${verse}...`);
 
-    audioPlayer.addEventListener('canplaythrough', () => {
+    audioPlayer.oncanplay = () => {
+        if (loadId !== audioLoadId) return;
+        audioPlayer.oncanplay = null;
         hideLoadingStatus();
         if (autoPlay || stopBtn.classList.contains("playing")) {
-            audioPlayer.play().catch(err => console.warn("Autoplay blocked:", err));
+            playLoadedAudio(loadId);
         }
 
         // Optional Media Session API
@@ -214,8 +239,10 @@ function loadVerseAudio(chapter, verse) {
             });
 
             navigator.mediaSession.setActionHandler("nexttrack", () => {
-                incrementVerse();
-                handleAudioVerseChange(getCurrentChapter(), getCurrentVerse());
+                if (!isAtLastVerse()) {
+                    incrementVerse();
+                    handleAudioVerseChange(getCurrentChapter(), getCurrentVerse());
+                }
             });
             navigator.mediaSession.setActionHandler("previoustrack", () => {
                 const verseSelect = document.getElementById('verseSelect');
@@ -225,16 +252,22 @@ function loadVerseAudio(chapter, verse) {
                 }
             });
         }
-    }, { once: true });
+    };
 
-    audioPlayer.addEventListener('error', () => {
+    audioPlayer.onerror = () => {
+        if (loadId !== audioLoadId) return;
         console.error(`Failed to load: ${audioPath}`);
         hideLoadingStatus();
+        autoPlay = false;
+        clearSilenceTimeout();
         stopBtn.classList.remove('playing');
-    }, { once: true });
+    };
+
+    audioPlayer.load();
 }
 
 function handleAudioVerseChange(chapter, verse) {
+    playbackGeneration++;
     clearSilenceTimeout();
     playCount = 0;
     loadVerseAudio(chapter, verse);
